@@ -1,9 +1,9 @@
 (in-package :similar-images)
-(defconstant +hash-length+ 1024
+(defconstant +hash-length+ 64
   "Length of a perceptual hash (in bits)")
-(defconstant +number-of-bins+ 4
+(defconstant +number-of-bins+ 15
   "Number of sets of bins for classification.")
-(defconstant +bin-width+ 11
+(defconstant +bin-width+ 14
   "A set of bins will have 2^+bin-width+ bins.")
 
 (defgenerator make-random-gen (max)
@@ -33,11 +33,10 @@ bins. RND is a random number generator."
 (defun make-bins-and-classifiers (n m)
   "Make N bin sets where each set has 2^M places. Also make
 corresponding bin classifiers."
-  (loop
-     with rnd-gen = (make-random-gen +hash-length+)
-     repeat n
-     collect (cons (make-bin-classifier m rnd-gen)
-                   (make-array (ash 1 m) :initial-element nil))))
+  (loop ;;with rnd-gen = (make-random-gen +hash-length+)
+        repeat n
+        collect (cons (make-bin-classifier m #+nil rnd-gen)
+                      (make-array (ash 1 m) :initial-element nil))))
 
 (defun classify-vector (bins-and-classifiers element
                         &key (key #'identity))

@@ -16,8 +16,8 @@
   "Use SQLite database backend. NIL is only good for benchmarking
 perceptual-hashes.")
 
-(declaim (type (integer 0 1024) *threshold*))
-(defparameter *threshold* 45
+(declaim (type (integer 0 64) *threshold*))
+(defparameter *threshold* 5
   "Sensivity of algorithm. The bigger this value is the more different
 images are considered similar. When the value is more than 4096 all
 the images are considered similar.")
