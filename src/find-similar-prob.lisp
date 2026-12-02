@@ -106,4 +106,4 @@ similar."
       for similar = (find-close-prob bins image-and-hash :key #'cdr)
       when similar
         collect (mapcar #'car (cons image-and-hash similar)) into similars
-      finally (return (remove-duplicates similars :test #'set-equal-p)))))
+      finally (return (remove-duplicates similars :test #'subsetp)))))

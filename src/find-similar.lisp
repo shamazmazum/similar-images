@@ -6,11 +6,6 @@
                    #'hamming-distance
                    :key #'cdr))
 
-(defun set-equal-p (set1 set2)
-  "Return T if set1 == set2, NIL otherwise"
-  (and (subsetp set1 set2 :test #'equalp)
-       (subsetp set2 set1 :test #'equalp)))
-
 (defun collect-close (images-and-hashes)
   "Return a list of sets of close enough images"
   (log:info "Searching for similar images")
@@ -23,7 +18,7 @@
         collect (mapcar #'car close) into result
         finally (return (remove-duplicates
                          result
-                         :test #'set-equal-p))))
+                         :test #'subsetp))))
 
 (define-search-function find-similar (directory)
   "Return a list of sets of similar images for images in
