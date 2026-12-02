@@ -10,8 +10,8 @@ ql split-sequence
 ql cl-sdl2-ttf
 ultralisp BnMcGn-snakes
 ultralisp shamazmazum-command-line-parse
-github shamazmazum/perceptual-hashes
+github shamazmazum/perceptual-hashes :tag v0.4.0
 github Shinmera/font-discovery :ref 5101ca7
 github tokenrove/imago
 github shamazmazum/cl-libheif :tag v1.1.0
-github shamazmazum/cl-fftw :tag v0.4
+github shamazmazum/cl-fftw :tag v0.4.1

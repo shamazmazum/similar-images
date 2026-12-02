@@ -52,8 +52,8 @@
   :version "ultralisp-20241204090500"))
 ("perceptual-hashes" .
  (:class qlot/source/github:source-github
-  :initargs (:repos "shamazmazum/perceptual-hashes" :ref nil :branch nil :tag nil)
-  :version "github-d485d33360b44ac35e36135510cff75c56c8adde"))
+  :initargs (:repos "shamazmazum/perceptual-hashes" :ref nil :branch nil :tag "v0.4.0")
+  :version "github-31692f7d4703b165fe870890dee7a1f82687d16f"))
 ("font-discovery" .
  (:class qlot/source/github:source-github
   :initargs (:repos "Shinmera/font-discovery" :ref "5101ca7" :branch nil :tag nil)
@@ -68,5 +68,5 @@
   :version "github-3f74c17b7313eeb179eefe87ffd00bcf54a53751"))
 ("cl-fftw" .
  (:class qlot/source/github:source-github
-  :initargs (:repos "shamazmazum/cl-fftw" :ref nil :branch nil :tag "v0.4")
-  :version "github-3989f5ad7aa9d320d35c134134843e43e88610e1"))
+  :initargs (:repos "shamazmazum/cl-fftw" :ref nil :branch nil :tag "v0.4.1")
+  :version "github-e8c9ea404974c23daa0f63a69edbd3991cb4edfd"))
