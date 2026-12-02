@@ -8,7 +8,8 @@
     (restart-case
         (funcall (ecase *hash-function*
                    (:ahash #'ahash)
-                   (:dhash #'dhash))
+                   (:dhash #'dhash)
+                   (:phash #'phash))
                  (imago:read-image image))
       (skip-image ()
         :report "Skip this image and continue"
