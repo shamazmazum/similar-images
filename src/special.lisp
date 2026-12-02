@@ -57,8 +57,10 @@ the images are considered similar.")
                                 workers
                                 :bindings `((*standard-output* . ,*standard-output*)
                                             (*error-output*    . ,*error-output*)
-                                            (*hash-function*   . ,hash-function)))))
+                                            (*hash-function*   . ,hash-function))
+                                :context (lambda (f)
+                                           (with-phash-plan (*fftw-plan*)
+                                             (funcall f))))))
        (unwind-protect
-            (fftw:with-r2r-plan (*fftw-plan* :redft10 '(32 32))
-              ,@body)
+            (progn ,@body)
          (lparallel:end-kernel)))))
