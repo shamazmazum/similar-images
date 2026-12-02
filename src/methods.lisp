@@ -4,20 +4,22 @@
 (defmethod hash ((database dummy-database) image)
   (declare (type (or string pathname) image)
            (ignore database))
-  (future
-    (restart-case
-        (funcall (ecase *hash-function*
-                   (:ahash #'ahash)
-                   (:dhash #'dhash)
-                   (:phash #'phash))
-                 (imago:read-image image))
-      (skip-image ()
-        :report "Skip this image and continue"
-        (values))
-      (remove-file ()
-        :report "Remove this image"
-        (delete-file image)
-        (values)))))
+  (let ((plan *fftw-plan*))
+    (future
+      (restart-case
+          (funcall (ecase *hash-function*
+                     (:ahash #'ahash)
+                     (:dhash #'dhash)
+                     (:phash (lambda (image)
+                               (phash plan image))))
+                   (imago:read-image image))
+        (skip-image ()
+          :report "Skip this image and continue"
+          (values))
+        (remove-file ()
+          :report "Remove this image"
+          (delete-file image)
+          (values))))))
 
 ;; SQLite database
 (defun hash-name (symbol)

@@ -30,6 +30,9 @@ the images are considered similar.")
 (defparameter *hash-function* :dhash
   "Perceptual hash function to use by default (:ahash, :dhash or :phash)")
 
+(defvar *fftw-plan* nil
+  "A plan for pHash computation")
+
 (defmacro define-search-function (name arguments doc &body body)
   "Define search function which does all necessary bindings"
   `(defun ,name ,(append arguments
@@ -56,5 +59,6 @@ the images are considered similar.")
                                             (*error-output*    . ,*error-output*)
                                             (*hash-function*   . ,hash-function)))))
        (unwind-protect
-            ,@body
+            (fftw:with-r2r-plan (*fftw-plan* :redft10 '(32 32))
+              ,@body)
          (lparallel:end-kernel)))))

@@ -5,7 +5,8 @@
         #:sqlite
         #:lparallel
         #:snakes)
-  (:local-nicknames (#:vp #:vp-trees))
+  (:local-nicknames (#:vp   #:vp-trees)
+                    (#:fftw #:cl-fftw/single))
   (:shadowing-import-from
    #:snakes
    #:chain)
