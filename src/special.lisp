@@ -33,6 +33,8 @@ the images are considered similar.")
 (defvar *fftw-plan* nil
   "A plan for pHash computation")
 
+(defvar *plan-lock* (bt:make-lock "Plan lock"))
+
 (defmacro define-search-function (name arguments doc &body body)
   "Define search function which does all necessary bindings"
   `(defun ,name ,(append arguments
@@ -59,7 +61,11 @@ the images are considered similar.")
                                             (*error-output*    . ,*error-output*)
                                             (*hash-function*   . ,hash-function))
                                 :context (lambda (f)
-                                           (with-phash-plan (*fftw-plan*)
+                                           (with-phash-plan
+                                               (*fftw-plan*
+                                                :ctx (lambda (f)
+                                                       (bt:with-lock-held (*plan-lock*)
+                                                         (funcall f))))
                                              (funcall f))))))
        (unwind-protect
             (progn ,@body)
