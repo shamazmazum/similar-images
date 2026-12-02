@@ -28,7 +28,7 @@
      (let ((similar
             (funcall func
                      (asdf:system-relative-pathname :similar-images/tests "tests/set1")
-                     :threshold 60)))
+                     :threshold 4)))
        (is (= (length similar) 1))
        (is-true
         (similar-images::set-equal-p
@@ -41,7 +41,7 @@
          (similar-subset
           (asdf:system-relative-pathname :similar-images/tests "tests/set2")
           (asdf:system-relative-pathname :similar-images/tests "tests/set1")
-          :threshold 60)))
+          :threshold 4)))
     (is (= (length similar) 1))
     (is (equalp
          (mapcar #'get-filename (first similar))

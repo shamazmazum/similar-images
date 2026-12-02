@@ -26,7 +26,7 @@ bins. RND is a random number generator."
       (loop
          with acc fixnum = 0
          for idx in random-bit-indices
-         for bit = (sbit vector idx)
+         for bit = (ldb (byte 1 idx) vector)
          do (setq acc (logior (ash acc 1) bit))
          finally (return acc)))))
 
