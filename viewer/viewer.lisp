@@ -36,18 +36,14 @@
         (let ((texture (create-texture (image-info-pathname image-info))))
           (setf (gtk:picture-paintable picture) texture
                 (gtk:label-text label)
-                (let ((prefix (format nil "~a [~d/~d] [~d/~d]:"
-                                      (image-info-label image-info)
-                                      (image-info-group-idx   image-info)
-                                      (image-info-group-total image-info)
-                                      (image-info-local-idx   image-info)
-                                      (image-info-local-total image-info))))
-                  (if texture
-                      (format nil "~a ~dx~d"
-                              prefix
-                              (gdk:texture-width  texture)
-                              (gdk:texture-height texture))
-                      (format nil "~a cannot be loaded" prefix))))
+                (format nil "~a [~d/~d] [~d/~d]: ~dx~d"
+                        (image-info-label image-info)
+                        (1+ (image-info-group-idx   image-info))
+                        ( + (image-info-group-total image-info))
+                        (1+ (image-info-local-idx   image-info))
+                        ( + (image-info-local-total image-info))
+                        (if texture (gdk:texture-width  texture) 0)
+                        (if texture (gdk:texture-height texture) 0)))
           (when texture
             (tg:cancel-finalization
              (gir::this-of texture))
