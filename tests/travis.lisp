@@ -1,12 +1,13 @@
 (defun do-all()
-  ;; Check if similar-images/misc is buildable
-  (ql:quickload :similar-images/misc)
-
-  (ql:quickload :similar-images/tests)
+  (handler-case
+      (progn
+        ;; Check if similar-images/misc is buildable
+        (asdf:load-system :similar-images/misc)
+        (ql:quickload :similar-images/tests))
+    (error ()
+      (uiop:quit 1)))
   (uiop:quit
-   (if (uiop:symbol-call
-        :similar-images-tests
-        '#:run-tests)
+   (if (uiop:call-function "similar-images/tests:run-tests")
        0 1)))
 
 (do-all)

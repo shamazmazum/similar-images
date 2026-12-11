@@ -20,6 +20,10 @@
     :name (pathname-name pathname)
     :type (pathname-type pathname))))
 
+(defun set-equal-p (set1 set2)
+  (and (subsetp set1 set2 :test #'string=)
+       (subsetp set2 set1 :test #'string=)))
+
 ;; Test similar-images
 (in-suite similar-images)
 (test test-find-similar
@@ -31,7 +35,7 @@
                      :threshold 4)))
        (is (= (length similar) 1))
        (is-true
-        (similar-images::set-equal-p
+        (set-equal-p
          (mapcar #'get-filename (first similar))
          '("vincent2.jpg" "vincent2-watermark.jpg")))))
    (list #'find-similar #'find-similar-prob)))
