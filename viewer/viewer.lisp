@@ -47,7 +47,18 @@
                               prefix
                               (gdk:texture-width  texture)
                               (gdk:texture-height texture))
-                      (format nil "~a cannot be loaded" prefix)))))
+                      (format nil "~a cannot be loaded" prefix))))
+          (when texture
+            (tg:cancel-finalization
+             (gir::this-of texture))
+            ;; Decrement 2 references: one added at the texture
+            ;; creation, one added by cl-gobject-introspection. The
+            ;; only reference left is the one added by
+            ;; gtk_picture_set_paintable(). We need to cancel the
+            ;; finalizer after that. This is because we cannot wait
+            ;; for GC to destroy an old texture. Let GTK do this job.
+            (gobject:object-unref texture)
+            (gobject:object-unref texture)))
         (setf (gtk:picture-paintable picture) nil
               (gtk:label-text label) "No similar images"))
     (values)))
