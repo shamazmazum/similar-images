@@ -1,4 +1,4 @@
-(defpackage similar-images-tests
+(defpackage similar-images/tests
   (:use #:cl
         #:similar-images
         #:similar-images/remover

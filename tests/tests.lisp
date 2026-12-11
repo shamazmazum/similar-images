@@ -1,4 +1,4 @@
-(in-package :similar-images-tests)
+(in-package :similar-images/tests)
 (def-suite similar-images
   :description "Test similar-images")
 (def-suite similar-images/remover

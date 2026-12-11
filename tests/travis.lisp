@@ -3,7 +3,7 @@
       (progn
         ;; Check if similar-images/misc is buildable
         (asdf:load-system :similar-images/misc)
-        (ql:quickload :similar-images/tests))
+        (asdf:load-system :similar-images/tests))
     (error ()
       (uiop:quit 1)))
   (uiop:quit
