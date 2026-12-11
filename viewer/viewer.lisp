@@ -77,8 +77,14 @@
            (if *base-directory* (uiop:ensure-directory-pathname *base-directory*)))))
       (let* ((picture (gtk4:make-picture))
              (label   (gtk4:make-label :str ""))
+             (info    (gtk4:make-label
+                       :str #.(concatenate
+                               'string
+                               "Navigation: left/right arrows: previous/next image, "
+                               "delete: delete the current image")))
              (box (gtk4:make-box :orientation gtk4:+orientation-vertical+ :spacing 2))
              (updater (widgets-updater picture label)))
+        (gtk4:box-append box info)
         (gtk4:box-append box picture)
         (gtk4:box-append box label)
         (setf (gtk4:window-child window) box)
