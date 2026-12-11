@@ -1,4 +1,4 @@
-(in-package :similar-images-cli)
+(in-package :similar-images/cli)
 
 (defun get-mode (mode)
   (cond

@@ -26,22 +26,10 @@
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2024-10-12"))
-("lispgames-cl-sdl2" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20241128044523"))
-("lispgames-cl-sdl2-image" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20241128044523"))
 ("split-sequence" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2021-05-31"))
-("cl-sdl2-ttf" .
- (:class qlot/source/ql:source-ql
-  :initargs (:%version :latest)
-  :version "ql-2024-10-12"))
 ("BnMcGn-snakes" .
  (:class qlot/source/ultralisp:source-ultralisp
   :initargs (:%version :latest)
@@ -54,10 +42,6 @@
  (:class qlot/source/github:source-github
   :initargs (:repos "shamazmazum/perceptual-hashes" :ref nil :branch nil :tag "v0.4.0")
   :version "github-31692f7d4703b165fe870890dee7a1f82687d16f"))
-("font-discovery" .
- (:class qlot/source/github:source-github
-  :initargs (:repos "Shinmera/font-discovery" :ref "5101ca7" :branch nil :tag nil)
-  :version "github-5101ca7"))
 ("imago" .
  (:class qlot/source/github:source-github
   :initargs (:repos "tokenrove/imago" :ref nil :branch nil :tag nil)
@@ -70,3 +54,7 @@
  (:class qlot/source/github:source-github
   :initargs (:repos "shamazmazum/cl-fftw" :ref nil :branch nil :tag "v0.4.1")
   :version "github-e8c9ea404974c23daa0f63a69edbd3991cb4edfd"))
+("cl-gtk4" .
+ (:class qlot/source/ql:source-ql
+  :initargs (:%version :latest)
+  :version "ql-2026-11-29"))

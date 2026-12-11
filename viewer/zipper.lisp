@@ -1,4 +1,4 @@
-(in-package :similar-images-viewer-sdl)
+(in-package :similar-images/viewer)
 
 (sera:defconstructor list-zipper
   (rest list)

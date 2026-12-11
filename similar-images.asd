@@ -30,22 +30,20 @@
                :snakes))
 
 #-similar-images-no-gui
-(defsystem :similar-images/viewer-sdl
-  :name :similar-images/viewer-sdl
+(defsystem :similar-images/viewer
+  :name :similar-images/viewer
   :version "0.4"
   :author "Vasily Postnicov <shamaz.mazum@gmail.com>"
   :license "2-clause BSD"
-  :pathname "viewer-sdl"
+  :pathname "viewer"
   :serial t
   :components ((:file "package")
-               (:file "macros")
                (:file "zipper")
-               (:file "viewer"))
+               (:file "viewer")
+               (:file "main"))
   :depends-on (:similar-images
-               :sdl2
-               :sdl2-image
-               :sdl2-ttf
-               :font-discovery
+               :cl-gtk4
+               :cl-gdk4
                :serapeum))
 
 (defsystem :similar-images/remover
@@ -67,7 +65,7 @@
   :license "2-clause BSD"
   :depends-on (:similar-images
                #-similar-images-no-gui
-               :similar-images/viewer-sdl
+               :similar-images/viewer
                :similar-images/remover))
 
 (defsystem :similar-images/tests
@@ -97,7 +95,7 @@
                :split-sequence)
   :build-operation program-op
   :build-pathname "similar-images"
-  :entry-point "similar-images-cli:main")
+  :entry-point "similar-images/cli:main")
 
 #+sb-core-compression
 (defmethod asdf:perform ((o asdf:image-op) (c asdf:system))

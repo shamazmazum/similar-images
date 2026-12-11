@@ -1,4 +1,4 @@
-(defpackage similar-images-remover
+(defpackage similar-images/remover
   (:use #:cl
         #:similar-images
         #:imago

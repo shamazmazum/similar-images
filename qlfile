@@ -4,14 +4,11 @@ ultralisp shamazmazum-vp-trees
 ql cl-sqlite
 ql lparallel
 ql serapeum
-ultralisp lispgames-cl-sdl2
-ultralisp lispgames-cl-sdl2-image
 ql split-sequence
-ql cl-sdl2-ttf
 ultralisp BnMcGn-snakes
 ultralisp shamazmazum-command-line-parse
 github shamazmazum/perceptual-hashes :tag v0.4.0
-github Shinmera/font-discovery :ref 5101ca7
 github tokenrove/imago
 github shamazmazum/cl-libheif :tag v1.1.0
 github shamazmazum/cl-fftw :tag v0.4.1
+ql cl-gtk4
