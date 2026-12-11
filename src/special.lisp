@@ -35,6 +35,10 @@ the images are considered similar.")
 
 (defvar *plan-lock* (bt:make-lock "Plan lock"))
 
+(defun call-with-plan-lock (f)
+  (bt:with-lock-held (*plan-lock*)
+    (funcall f)))
+
 (defmacro define-search-function (name arguments doc &body body)
   "Define search function which does all necessary bindings"
   `(defun ,name ,(append arguments
@@ -62,11 +66,10 @@ the images are considered similar.")
                                             (*hash-function*   . ,hash-function))
                                 :context (lambda (f)
                                            (with-phash-plan
-                                               (*fftw-plan*
-                                                :ctx (lambda (f)
-                                                       (bt:with-lock-held (*plan-lock*)
-                                                         (funcall f))))
+                                               (*fftw-plan* :ctx #'call-with-plan-lock)
                                              (funcall f))))))
+       ;; Lparallel executes futures in the main thread also, even if :use-caller is nil
        (unwind-protect
-            (progn ,@body)
+            (with-phash-plan (*fftw-plan* :ctx #'call-with-plan-lock)
+              ,@body)
          (lparallel:end-kernel)))))
