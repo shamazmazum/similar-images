@@ -28,6 +28,7 @@
                :sqlite
                :lparallel
                :snakes
+               :alexandria
                :serapeum))
 
 (defsystem :similar-images/viewer

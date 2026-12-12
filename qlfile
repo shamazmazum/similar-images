@@ -12,3 +12,4 @@ github tokenrove/imago
 github shamazmazum/cl-libheif :tag v1.1.0
 github shamazmazum/cl-fftw :tag v0.4.1
 ql cl-gtk4
+ql alexandria

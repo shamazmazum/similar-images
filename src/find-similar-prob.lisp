@@ -23,74 +23,76 @@
 (defconstant +bin-width+ 14
   "A set of bins will have 2^+bin-width+ bins.")
 
-(defgenerator make-random-gen (max)
-  "Make a generator of integer random numbers in the range [0, MAX]
-without repetitions. When all numbers are returned, this generator
-will return NIL."
-  (loop with list = (loop for x below max collect x)
-        while list
-        for random = (nth (random (length list)) list) do
-        (setq list (delete random list))
-        (yield random)))
+(serapeum:-> projection-indices (alexandria:positive-fixnum
+                                 alexandria:non-negative-fixnum)
+             (values list &optional))
+(defun projection-indices (n m)
+  "Make a list of m random integers in the range 0 ≤ k < n without
+repetitions."
+  (assert (<= m n))
+  (let ((indices (make-array n :element-type 'fixnum)))
+    (loop for i below n do (setf (aref indices i) i))
+    (loop for i below m
+          for k = (random (- n i))
+          collect (aref indices k)
+          do (rotatef (aref indices k)
+                      (aref indices (- n i 1))))))
 
-(defun make-bin-classifier (n &optional (rnd (make-random-gen +hash-length+)))
-  "Return bin classifier which designates a bit-vector to one of 2^N
-bins. RND is a random number generator."
-  (declare (type basic-generator rnd))
-  (let ((random-bit-indices (take n rnd)))
-    (lambda (vector)
-      (declare (optimize (speed 3)))
-      (loop
-         with acc fixnum = 0
-         for idx in random-bit-indices
-         for bit = (ldb (byte 1 idx) vector)
-         do (setq acc (logior (ash acc 1) bit))
-         finally (return acc)))))
+(serapeum:-> make-bin-classifier (unsigned-byte)
+             (values (function (fixnum)
+                               (values alexandria:non-negative-fixnum &optional))
+                     &optional))
+(defun make-bin-classifier (n)
+  "Return bin classifier which designates a hash to one of 2^N bins."
+  (declare (optimize (speed 3)))
+  (let ((projection (projection-indices +hash-length+ n)))
+    (lambda (hash)
+      ;; FIXME: Isn't SBCL's reduce too slow for this?
+      (reduce
+       (lambda (acc idx)
+         (declare (type fixnum acc))
+         (logior (ash acc 1)
+                 (ldb (byte 1 idx) hash)))
+       projection :initial-value 0))))
 
-(defun make-bins-and-classifiers (n m)
+(serapeum:defconstructor projection
+  (f    (function (fixnum) (values alexandria:non-negative-fixnum &optional)))
+  (bins simple-vector))
+
+(defun make-projections (n m)
   "Make N bin sets where each set has 2^M places. Also make
 corresponding bin classifiers."
-  (loop ;;with rnd-gen = (make-random-gen +hash-length+)
-        repeat n
-        collect (cons (make-bin-classifier m #+nil rnd-gen)
-                      (make-array (ash 1 m) :initial-element nil))))
+  (loop repeat n
+        collect (projection
+                 (make-bin-classifier m)
+                 (make-array (ash 1 m) :initial-element nil))))
 
-(defun classify-vector (bins-and-classifiers element
-                        &key (key #'identity))
+(defun classify-vector! (projections element &key (key #'identity))
   "Put an ELEMENT to one bin of each bin set. Bin sets and classifiers
-are specified in BINS-AND-CLASSIFIERS argument."
+are specified in PROJECTIONS argument."
   (declare (optimize (speed 3))
            (type function key))
-  (dolist (bin-and-classifier bins-and-classifiers)
-    (destructuring-bind (classifier . bin)
-        bin-and-classifier
-      (declare (type function classifier)
-               (type simple-vector bin))
-      (let ((bin-idx (funcall classifier
-                              (funcall key element))))
-        (push element (svref bin bin-idx)))))
-  bins-and-classifiers)
+  (dolist (projection projections)
+    (let* ((f    (projection-f    projection))
+           (bins (projection-bins projection))
+           (bin-idx (funcall f (funcall key element))))
+      (push element (svref bins bin-idx))))
+  (values))
 
-(defun find-close-prob (bins-and-classifiers element
-                        &key (key #'identity))
+(defun find-close-prob (projections element &key (key #'identity))
   "Search bins for all elements which are close enough to ELEMENT."
   (declare (optimize (speed 3))
            (type function key))
   (let (similar)
-    (dolist (bin-and-classifier bins-and-classifiers)
-      (destructuring-bind (classifier . bin)
-          bin-and-classifier
-        (declare (type function classifier)
-                 (type simple-vector bin))
+    (dolist (projection projections)
+      (let ((f    (projection-f    projection))
+            (bins (projection-bins projection)))
         (dolist (entry
-                  (let ((bin-idx
-                         (funcall classifier
-                                  (funcall key element))))
-                    (svref bin bin-idx)))
+                 (let ((bin-idx (funcall f (funcall key element))))
+                   (svref bins bin-idx)))
           (let ((distance (hamming-distance
                            (funcall key entry)
                            (funcall key element))))
-            (declare (type fixnum distance))
             (if (and (not (eq entry element))
                      (<= distance *threshold*))
                 (pushnew entry similar
@@ -110,17 +112,16 @@ probabilistic which means that close images are found only with a
 certain degree of probability, e.g. if a distance between images is
 45, there is about 2% chance that they will not be recognized as
 similar."
-  (let ((images-and-hashes (collect-hashes directory))
-        (bins (make-bins-and-classifiers +number-of-bins+
-                                         +bin-width+)))
+  (let ((ihs (collect-hashes directory))
+        (projections (make-projections +number-of-bins+ +bin-width+)))
     (log:info "Searching for similar images")
-    (mapc
-     (lambda (image-and-hash)
-       (classify-vector bins image-and-hash :key #'cdr))
-     images-and-hashes)
-    (loop
-      for image-and-hash in images-and-hashes
-      for similar = (find-close-prob bins image-and-hash :key #'cdr)
-      when similar
-        collect (mapcar #'car (cons image-and-hash similar)) into similars
-      finally (return (remove-duplicates similars :test #'subsetp)))))
+    (dolist (ih ihs)
+      (classify-vector! projections ih :key #'cdr))
+    (remove-duplicates
+     (reduce
+      (lambda (acc ih)
+        (let ((similar (find-close-prob projections ih :key #'cdr)))
+          (if (not similar) acc
+              (cons (mapcar #'car (cons ih similar)) acc))))
+      ihs :initial-value nil)
+     :test #'subsetp)))
