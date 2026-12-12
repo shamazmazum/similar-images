@@ -1,15 +1,15 @@
 ql cl-fad
-ultralisp sharplispers-log4cl
-ultralisp shamazmazum-vp-trees
 ql cl-sqlite
 ql lparallel
 ql serapeum
 ql split-sequence
-ultralisp BnMcGn-snakes
-ultralisp shamazmazum-command-line-parse
 github shamazmazum/perceptual-hashes :tag v0.4.0
 github tokenrove/imago
 github shamazmazum/cl-libheif :tag v1.1.0
 github shamazmazum/cl-fftw :tag v0.4.1
 ql cl-gtk4
 ql alexandria
+ql log4cl
+github shamazmazum/vp-trees :tag v2.1
+github shamazmazum/command-line-parse
+ultralisp BnMcGn-snakes

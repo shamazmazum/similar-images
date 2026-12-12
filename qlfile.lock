@@ -6,14 +6,6 @@
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2026-11-29"))
-("sharplispers-log4cl" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20261209015000"))
-("shamazmazum-vp-trees" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20261209015000"))
 ("cl-sqlite" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
@@ -30,14 +22,6 @@
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2021-05-31"))
-("BnMcGn-snakes" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20261209015000"))
-("shamazmazum-command-line-parse" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20261209015000"))
 ("perceptual-hashes" .
  (:class qlot/source/github:source-github
   :initargs (:repos "shamazmazum/perceptual-hashes" :ref nil :branch nil :tag "v0.4.0")
@@ -62,3 +46,19 @@
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2026-11-29"))
+("log4cl" .
+ (:class qlot/source/ql:source-ql
+  :initargs (:%version :latest)
+  :version "ql-2023-06-18"))
+("vp-trees" .
+ (:class qlot/source/github:source-github
+  :initargs (:repos "shamazmazum/vp-trees" :ref nil :branch nil :tag "v2.1")
+  :version "github-82c28ce344edd994eed283a4788a8724ce38fc25"))
+("command-line-parse" .
+ (:class qlot/source/github:source-github
+  :initargs (:repos "shamazmazum/command-line-parse" :ref nil :branch nil :tag nil)
+  :version "github-42591b6cb184fe17dae8b78bbde8a2ee452250d8"))
+("BnMcGn-snakes" .
+ (:class qlot/source/ultralisp:source-ultralisp
+  :initargs (:%version :latest)
+  :version "ultralisp-20261209015000"))
