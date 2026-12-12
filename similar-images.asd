@@ -30,7 +30,6 @@
                :snakes
                :serapeum))
 
-#-similar-images-no-gui
 (defsystem :similar-images/viewer
   :name :similar-images/viewer
   :version "0.4"
@@ -67,8 +66,7 @@
   :serial t
   :components ((:file "package")
                (:file "cli"))
-  :depends-on (#-similar-images-no-gui
-               :similar-images/viewer
+  :depends-on (:similar-images/viewer
                :command-line-parse
                :split-sequence)
   :build-operation program-op

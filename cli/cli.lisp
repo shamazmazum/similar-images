@@ -1,14 +1,29 @@
 (in-package :similar-images/cli)
 
-(defun get-mode (mode)
+(deftype operation-mode () '(member :view :print))
+
+(serapeum:-> parse-mode (string)
+             (values operation-mode &optional))
+(defun parse-mode (mode)
   (cond
-    #-similar-images-no-gui
     ((string= mode "view")   :view)
     ((string= mode "print")  :print)
     (t (error "Wrong mode"))))
 
-(defun get-ignored-types (string)
-  (split-sequence:split-sequence #\, string))
+(serapeum:-> parse-ignored-types (string)
+             (values list &optional))
+(defun parse-ignored-types (string)
+  (values
+   (split-sequence:split-sequence #\, string)))
+
+(serapeum:-> parse-hash-function (string)
+             (values perceptual-hash &optional))
+(defun parse-hash-function (string)
+  (cond
+    ((string= string "ahash") :ahash)
+    ((string= string "dhash") :dhash)
+    ((string= string "phash") :phash)
+    (t (error "Wrong hash function"))))
 
 (defparameter *prune-parser*
   (argument :directory "DIRECTORY"))
@@ -36,10 +51,7 @@
             :short       #\h
             :long        "hash"
             :description "Hash function to use (can be ahash, dhash or phash)"
-            :fn (lambda (hash)
-                  (intern
-                   (string-upcase hash)
-                   (find-package :keyword))))
+            :fn          #'parse-hash-function)
     (flag   :exhaustive
             :short       #\e
             :long        "exhaustive"
@@ -53,12 +65,12 @@
     (option :ignore-types "TYPES"
             :long        "ignore-types"
             :description "List of image types to be ignored, separated by comma"
-            :fn          #'get-ignored-types))
-   (option :mode "MODE"
+            :fn          #'parse-ignored-types)
+    (option :mode "MODE"
             :short       #\m
             :long        "mode"
-            :fn          #'get-mode
-            :description "Mode of operation (view or print)")
+            :fn          #'parse-mode
+            :description "Mode of operation (view or print)"))
    (argument :directory "DIRECTORY")))
 
 (defparameter *cmd-parser*
@@ -115,10 +127,9 @@
              (apply #'find-similar-prob set key-args)))))
     ;; Re-enable multithreaded decoding in libheif
     (setq imago/libheif:*heic-threads* nil)
-    (case (%assoc :mode args)
+    (case (%assoc :mode args :print)
       (:print
        (format t "~a~%" similar))
-      #-similar-images-no-gui
       (:view
        (when similar
          (view-images similar (%assoc :directory args)))))))

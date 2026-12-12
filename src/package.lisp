@@ -14,6 +14,7 @@
            #:find-similar-prob
            #:similar-subset
            #:prune-database
+           #:perceptual-hash
 
            #:*hash-function*
            #:*threshold*
