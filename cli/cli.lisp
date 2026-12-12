@@ -5,7 +5,6 @@
     #-similar-images-no-gui
     ((string= mode "view")   :view)
     ((string= mode "print")  :print)
-    ((string= mode "remove") :remove)
     (t (error "Wrong mode"))))
 
 (defun get-ignored-types (string)
@@ -59,9 +58,7 @@
             :short       #\m
             :long        "mode"
             :fn          #'get-mode
-            :description (format
-                          nil "Mode of operation (~{~a~^, ~})"
-                          '(#-similar-images-no-gui "view" "print" "remove")))
+            :description "Mode of operation (view or print)")
    (argument :directory "DIRECTORY")))
 
 (defparameter *cmd-parser*
@@ -124,9 +121,7 @@
       #-similar-images-no-gui
       (:view
        (when similar
-         (view-images similar (%assoc :directory args))))
-      (:remove
-       (remove-similar similar)))))
+         (view-images similar (%assoc :directory args)))))))
 
 (defun set-signal-handlers ()
   ;; Tried trivial-signal without success

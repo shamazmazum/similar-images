@@ -17,7 +17,7 @@
   :in-order-to ((test-op (load-op "similar-images/tests")))
   :perform (test-op (op system)
                     (declare (ignore op system))
-                    (uiop:symbol-call :similar-images-tests '#:run-tests))
+                    (uiop:symbol-call :similar-images/tests '#:run-tests))
   :depends-on (:cl-fad
                :log4cl
                :perceptual-hashes
@@ -27,7 +27,8 @@
                :vp-trees
                :sqlite
                :lparallel
-               :snakes))
+               :snakes
+               :serapeum))
 
 #-similar-images-no-gui
 (defsystem :similar-images/viewer
@@ -43,30 +44,7 @@
                (:file "main"))
   :depends-on (:similar-images
                :cl-gtk4
-               :cl-gdk4
-               :serapeum))
-
-(defsystem :similar-images/remover
-  :name :similar-images/remover
-  :version "0.4"
-  :author "Vasily Postnicov <shamaz.mazum@gmail.com>"
-  :license "2-clause BSD"
-  :pathname "remover"
-  :serial t
-  :components ((:file "package")
-               (:file "remover"))
-  :depends-on (:similar-images
-               :serapeum))
-
-(defsystem :similar-images/misc
-  :name :similar-images/misc
-  :version "0.4"
-  :author "Vasily Postnicov <shamaz.mazum@gmail.com>"
-  :license "2-clause BSD"
-  :depends-on (:similar-images
-               #-similar-images-no-gui
-               :similar-images/viewer
-               :similar-images/remover))
+               :cl-gdk4))
 
 (defsystem :similar-images/tests
   :name :similar-images/tests
@@ -78,7 +56,6 @@
   :components ((:file "package")
                (:file "tests"))
   :depends-on (:similar-images
-               :similar-images/remover
                :fiveam))
 
 (defsystem :similar-images/cli
@@ -90,7 +67,8 @@
   :serial t
   :components ((:file "package")
                (:file "cli"))
-  :depends-on (:similar-images/misc
+  :depends-on (#-similar-images-no-gui
+               :similar-images/viewer
                :command-line-parse
                :split-sequence)
   :build-operation program-op
