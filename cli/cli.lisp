@@ -45,7 +45,7 @@
     (option :threshold "T"
             :long        "threshold"
             :short       #\t
-            :description "Sensitivity of the algorithm (0-1024). Lesser values mean lower sensibility. Good values to try are (40-60)."
+            :description "Sensitivity of the algorithm (0-64). Lesser values mean lower sensibility. Good values to try are (4-8)."
             :fn          #'parse-integer)
     (option :hash "HASH"
             :short       #\h
