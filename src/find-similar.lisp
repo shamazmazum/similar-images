@@ -1,5 +1,7 @@
 (in-package :similar-images)
 
+;; O(n log n) algorithm which uses VP-trees
+
 (defun build-tree (images-and-hashes)
   "Build VP-tree on a set of image hashes"
   (vp:make-vp-tree images-and-hashes

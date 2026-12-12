@@ -1,4 +1,21 @@
 (in-package :similar-images)
+
+;; Code and constants here need clarification. This search algorithm
+;; is O(n^2) just like a naive search algorithm, but with a tiny
+;; constant. It is based on random projections of 64-bit hash
+;; space. Take N < 64 (in our case N = 14). Fix N *random* bits from a
+;; hash. If we want hashes of two different images to have only n
+;; different bits (say n = 5), a probability that they will have the
+;; same N-bit projection is p_{bin} = C_{64-N}^n/C_{64}^n (where C_n^m
+;; is a Russian notation for combination of m elements out of n). In
+;; our case p = 0.278. Now take M > 0 different projections (also
+;; selected randomly). The probability of two hashes to be equal at
+;; least in one projection is 1 - (1 - p)^M. For M=15 it is 0.992.
+;; All this gives as a huge speedup. Consider hashes are totally
+;; random. If we bin hashes which have the same projection, each bin
+;; will contain roughly #IMAGES/2^N hashes. Also we need to check each
+;; bin, so the total speedup is 2^N/M ≈ 1092.
+
 (defconstant +hash-length+ 64
   "Length of a perceptual hash (in bits)")
 (defconstant +number-of-bins+ 15
