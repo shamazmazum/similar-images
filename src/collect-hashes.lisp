@@ -14,13 +14,15 @@
      (princ c out)))
   (muffle-warning c))
 
+(serapeum:-> imagep ((or pathname string))
+             (values boolean &optional))
 (defun imagep (pathname)
   "T if pathname designates an image, NIL otherwise"
-  (declare (type (or pathname string) pathname))
-  (if (find (pathname-type (pathname pathname))
-            *image-types*
-            :test #'string-equal)
-      pathname))
+  (declare (optimize (speed 3)))
+  (serapeum:true
+   (find (pathname-type (pathname pathname))
+         *image-types*
+         :test #'string-equal)))
 
 (defgenerator collect-images (directory)
   "Return a generator generating images in the @c(directory) and, when
@@ -40,12 +42,15 @@
 ;; Workaround for task-handler-error
 (deftype image-error () '(or imago:decode-error jpeg-turbo:jpeg-error))
 
-(defun fmap-cons (function cons)
-  (declare (type function function)
-           (optimize (speed 3)))
+(serapeum:-> fmap-cons ((function (t) t) cons)
+             (values cons &optional))
+(defun fmap-cons (f cons)
+  (declare (optimize (speed 3)))
   (cons (car cons)
-        (funcall function (cdr cons))))
+        (funcall f (cdr cons))))
 
+(serapeum:-> collect-hashes ((or string pathname))
+             (values list &optional))
 (defun collect-hashes (directory)
   "Return consed pathname and hash for images in the @c(directory) and
 its subdirectories"
@@ -56,23 +61,27 @@ its subdirectories"
                                     (cons image (hash db image)))
                                   (collect-images directory))))
       (reduce
-       #'nconc
+       #'append
        (task-handler-bind
            ((image-error #'handle-condition)
             (warning     #'report-warning))
          (loop for hash-futures = (take +process-at-once+
                                         future-generator :fail-if-short nil)
-               while hash-futures collect
-               (insert-new db
-                           (loop for name-and-future in hash-futures
-                                 for name-and-hash = (fmap-cons #'force name-and-future)
-                                 when (cdr name-and-hash) collect name-and-hash))
-               do (report-processed
+               while hash-futures
+               collect
+               (insert-new
+                db (loop for name-and-future in hash-futures
+                         for name-and-hash = (fmap-cons #'force name-and-future)
+                         when (cdr name-and-hash) collect name-and-hash))
+               do (report-processed!
                    progress-state
                    (length hash-futures))))))))
 
+(serapeum:-> prune-database ((or string pathname))
+             (values &optional))
 (defun prune-database (directory)
   "Remove database entries for files which are not present on the
 filesystem."
   (with-database (db (open-database directory))
-    (remove-missing db)))
+    (remove-missing db))
+  (values))

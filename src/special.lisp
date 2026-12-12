@@ -3,15 +3,19 @@
 (defconstant +process-at-once+ 1500
   "How many entries to write to the database at once.")
 
+(declaim (type boolean *remove-errored*))
 (defparameter *remove-errored* nil
   "Remove an image if the error occured during reading")
 
+(declaim (type boolean *recursive*))
 (defparameter *recursive* t
   "Do recursive scan for images if T")
 
+(declaim (type list *image-types*))
 (defparameter *image-types* '("jpg" "jpeg" "png" "heic")
   "Image file extensions")
 
+(declaim (type boolean *use-sqlite*))
 (defparameter *use-sqlite* t
   "Use SQLite database backend. NIL is only good for benchmarking
 perceptual-hashes.")
@@ -22,6 +26,7 @@ perceptual-hashes.")
 images are considered similar. When the value is more than 4096 all
 the images are considered similar.")
 
+(declaim (type (integer 1) *workers*))
 (defparameter *workers* 6
   "Default number of workers for calculation of hashes")
 
