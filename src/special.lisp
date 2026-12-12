@@ -32,7 +32,7 @@ the images are considered similar.")
 
 (deftype perceptual-hash () '(member :ahash :dhash :phash))
 (declaim (type perceptual-hash *hash-function*))
-(defparameter *hash-function* :dhash
+(defparameter *hash-function* :phash
   "Perceptual hash function to use by default (:ahash, :dhash or :phash)")
 
 (defvar *fftw-plan* nil
