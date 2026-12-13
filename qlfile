@@ -12,4 +12,4 @@ ql alexandria
 ql log4cl
 github shamazmazum/vp-trees :tag v2.1
 github shamazmazum/command-line-parse
-ultralisp BnMcGn-snakes
+github shamazmazum/stateless-iterators :tag v0.3

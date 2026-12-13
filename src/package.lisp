@@ -1,15 +1,11 @@
 (defpackage similar-images
   (:use #:cl
         #:perceptual-hashes
-        #:fad
         #:sqlite
-        #:lparallel
-        #:snakes)
+        #:lparallel)
   (:local-nicknames (#:vp   #:vp-trees)
-                    (#:fftw #:cl-fftw/single))
-  (:shadowing-import-from
-   #:snakes
-   #:chain)
+                    (#:fftw #:cl-fftw/single)
+                    (#:si   #:stateless-iterators))
   (:export #:find-similar
            #:find-similar-prob
            #:similar-subset

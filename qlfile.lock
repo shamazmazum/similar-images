@@ -58,7 +58,7 @@
  (:class qlot/source/github:source-github
   :initargs (:repos "shamazmazum/command-line-parse" :ref nil :branch nil :tag nil)
   :version "github-42591b6cb184fe17dae8b78bbde8a2ee452250d8"))
-("BnMcGn-snakes" .
- (:class qlot/source/ultralisp:source-ultralisp
-  :initargs (:%version :latest)
-  :version "ultralisp-20261209015000"))
+("stateless-iterators" .
+ (:class qlot/source/github:source-github
+  :initargs (:repos "shamazmazum/stateless-iterators" :ref nil :branch nil :tag "v0.3")
+  :version "github-50f8debd54ca50d422435dba45010ee488c5d5cb"))

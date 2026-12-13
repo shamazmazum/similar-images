@@ -27,7 +27,7 @@
                :vp-trees
                :sqlite
                :lparallel
-               :snakes
+               :stateless-iterators
                :alexandria
                :serapeum))
 
